@@ -113,3 +113,14 @@ Chiesa/_05-tmpVarie/Bible HTML.html
 Chiesa/_05-tmpVarie/sswws.exe
 Chiesa/_05-tmpVarie/Vulgata.chm
 Chiesa/_Scripts/JavaScripts/WebscraperSui12Siti.js.bak
+
+# Ignora tutti i file .ps1 ovunque nel vault...
+*.ps1
+# ...tranne quelli nella cartella ufficiale /Script/PowerShell/
+!/Script/PowerShell/*.ps1
+
+# Ignora tutti i file e le cartelle che iniziano con un punto (.)
+.*
+# Mantieni tracciato il file .gitignore stesso
+!.gitignore
+!.gitattributes
