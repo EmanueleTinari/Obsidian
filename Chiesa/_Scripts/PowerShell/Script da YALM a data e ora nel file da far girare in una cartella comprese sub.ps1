@@ -57,12 +57,15 @@ $formats = @("dd/MM/yyyy HH:mm:ss", "yyyy/MM/dd HH:mm:ss", "dd-MM-yyyy HH:mm:ss"
 # [ITA] Mostra il numero di file Markdown che saranno analizzati.
 # [ENG] Displays the number of Markdown files that will be analyzed.
 Write-Host "Inizio analisi di $($files.Count) file..." -ForegroundColor Cyan
+# [ITA] Inizializza il contatore progressivo per i file elaborati.
+# [ENG] Initializes the progressive counter for processed files.
+$counter = 0
 # [ITA] Avvia l'elaborazione di ogni file Markdown trovato, comprese le sottocartelle.
 # [ENG] Starts processing every Markdown file found, including files in subfolders.
 foreach ($file in $files) {
 	# [ITA] Legge al massimo le prime 50 righe del file usando la codifica UTF-8.
 	# [ENG] Reads at most the first 50 lines of the file using UTF-8 encoding.
-	$content = Get-Content -LiteralPath $file.FullName -Head 50 -Encoding UTF8 -ErrorAction SilentlyContinue
+	$content = Get-Content -LiteralPath $file.FullName -Head 70 -Encoding UTF8 -ErrorAction SilentlyContinue
 	# [ITA] Salta il file corrente se non e stato possibile leggerlo o se e vuoto.
 	# [ENG] Skips the current file if it could not be read or is empty.
 	if (!$content) {
@@ -140,6 +143,12 @@ foreach ($file in $files) {
 				# [ENG] Writes the extracted date to the file last modification property.
 				$fileObj.LastWriteTime = $dtModifica
 			}
+			# [ITA] Incrementa il contatore dei file aggiornati con successo.
+			# [ENG] Increments the counter of successfully updated files.
+			$counter++
+			# [ITA] Stampa il numero progressivo in bianco senza andare a capo.
+			# [ENG] Prints the progressive number in white without a newline.
+			Write-Host "$counter. " -ForegroundColor White -NoNewline
 			# [ITA] Conferma in verde le date applicate al file, mostrando il formato italiano.
 			# [ENG] Confirms in green the dates applied to the file, displaying the Italian format.
 			Write-Host "OK: $($file.Name) [C: $($fileObj.CreationTime.ToString('dd/MM/yyyy HH:mm:ss')) M: $($fileObj.LastWriteTime.ToString('dd/MM/yyyy HH:mm:ss'))]" -ForegroundColor Green
