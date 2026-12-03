@@ -394,11 +394,23 @@ catch (errMove) {
 // [ITA}> Chiude il blocco di gestione dell'errore di spostamento.
 // [ENG]> Closes the move error handling block.
 }
+// [ITA}> Avvia il blocco per tentare la creazione asincrona nella radice della vault del report sintetico.
+// [ENG]> Starts the block to attempt asynchronous creation of the compact report in the vault root.
 try {
+    // [ITA}> Crea asincronamente nella radice della vault il nuovo file Markdown contenente il report sintetico senza i nomi dei file.
+    // [ENG]> Asynchronously creates in the vault root the new Markdown file containing the compact report without file names.
     await app.vault.create(newFileName_SENZA + ".md", finalContent_SENZA);
+// [ITA}> Chiude il blocco di tentativo di creazione del report sintetico.
+// [ENG]> Closes the compact report creation attempt block.
 }
+// [ITA}> Intercetta ed estrae l'eventuale eccezione verificatasi durante la creazione del file.
+// [ENG]> Catches and extracts any exception that occurred during file creation.
 catch (errCreate) {
+    // [ITA}> Stampa l'errore di creazione nella console dello sviluppatore.
+    // [ENG]> Logs the creation error to the developer console.
     console.error("LOG [CRASH CREATE]: Errore durante la creazione del report senza nomi file:", errCreate);
+// [ITA}> Chiude il blocco di gestione dell'errore di creazione.
+// [ENG]> Closes the creation error handling block.
 }
 // [ITA}> Assegna la stringa contenente l'intero report alla variabile interna 'tR' di Templater per iniettare il contenuto nel file.
 // [ENG]> Assigns the string containing the complete report to Templater's internal 'tR' variable to inject the content into the file.
